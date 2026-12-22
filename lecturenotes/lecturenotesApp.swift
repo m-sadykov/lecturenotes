@@ -73,6 +73,8 @@ struct lecturenotesApp: App {
         Purchases.logLevel = .debug
         #endif
         Purchases.configure(withAPIKey: "appl_gocyBRrDByBgmJWEJvORYtfBjUX")
+        // Links Apple Ads installs to trials and purchases in RevenueCat. Must run after configure.
+        Purchases.shared.attribution.enableAdServicesAttributionTokenCollection()
 
         let authService = FirebaseAuthService()
         let userProfileService = FirebaseUserProfileService(authService: authService)
